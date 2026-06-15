@@ -43,7 +43,7 @@ public class SalaRepository extends RepositoryBase {
 
             try (java.sql.ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    return rs.getInt(1) > 0; // Se a contagem for maior que 0, a sala já existe
+                    return rs.getInt(1) > 0;
                 }
             }
 
@@ -61,7 +61,6 @@ public class SalaRepository extends RepositoryBase {
                 "id", "andar", "numero", "tipo"
         );
 
-        // Se a lista não estiver vazia, retorna a sala. Se estiver, retorna null.
         return resultado.isEmpty() ? null : resultado.get(0);
     }
 

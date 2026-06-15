@@ -18,7 +18,7 @@ public class SalaController {
 
     private final SalaService salaService;
     private final SalaRepository salaRepository;
-    private final SalaMapper salaMapper; // Adicionamos o Mapper aqui
+    private final SalaMapper salaMapper;
 
     public SalaController(SalaService salaService, SalaRepository salaRepository, SalaMapper salaMapper) {
         this.salaService = salaService;
@@ -39,7 +39,6 @@ public class SalaController {
     @Operation(summary = "Lista todas as salas cadastradas")
     public List<SalaResponseDto> listarTodas() {
         List<Sala> salasNoBanco = salaRepository.listarSalas();
-        // Converte a tabela do banco para o JSON limpo do DTO
         return salaMapper.converterListaParaDto(salasNoBanco);
     }
 

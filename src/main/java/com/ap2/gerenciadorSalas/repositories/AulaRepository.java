@@ -48,12 +48,12 @@ public class AulaRepository extends RepositoryBase {
 
             stmt.setInt(1, salaId);
             stmt.setString(2, dia.name());
-            stmt.setObject(3, fim);    // O início no banco deve ser menor que o fim da nova aula
-            stmt.setObject(4, inicio); // O fim no banco deve ser maior que o início da nova aula
+            stmt.setObject(3, fim);
+            stmt.setObject(4, inicio);
 
             java.sql.ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
-                return rs.getInt(1) > 0; // Se retornar mais que 0, existe conflito!
+                return rs.getInt(1) > 0;
             }
 
         } catch (Exception e) {
@@ -66,8 +66,8 @@ public class AulaRepository extends RepositoryBase {
         return listarElementosComFiltro(
                 Aula.class,
                 "aula",
-                "dia_da_semana = ?", // A condição do WHERE
-                dia.name(),          // O parâmetro que substitui a '?'
+                "dia_da_semana = ?",
+                dia.name(),
                 "id", "nome", "turno", "curso", "dia_da_semana", "horario_inicio", "horario_fim", "professor", "sala_id"
         );
     }
@@ -76,7 +76,6 @@ public class AulaRepository extends RepositoryBase {
         List<String> condicoes = new ArrayList<>();
         List<Object> parametros = new ArrayList<>();
 
-        // 1. Verifica quais filtros foram passados e monta a lista de condições
         if (turno != null) {
             condicoes.add("turno = ?");
             parametros.add(turno.name());
@@ -89,10 +88,9 @@ public class AulaRepository extends RepositoryBase {
 
         if (professor != null && !professor.trim().isEmpty()) {
             condicoes.add("professor LIKE ?");
-            parametros.add("%" + professor + "%"); // O '%' diz ao MySQL para buscar a palavra em qualquer parte do nome
+            parametros.add("%" + professor + "%");
         }
 
-        // 2. Une todas as condições com " AND ". Se estiver vazio, devolve ""
         String clausulaWhere = condicoes.isEmpty() ? "" : String.join(" AND ", condicoes);
 
         return listarElementosComFiltrosDinamicos(

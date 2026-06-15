@@ -9,9 +9,9 @@ public class CorsConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**") // Aplica a regra para TODAS as rotas da sua API (ex: /aulas, /salas)
-                .allowedOrigins("*") // Permite que o front-end de qualquer endereço se conecte
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Libera os métodos do nosso CRUD
-                .allowedHeaders("*"); // Permite todos os cabeçalhos (essencial caso você adicione tokens de login no futuro)
+        registry.addMapping("/**")
+                .allowedOrigins("*")
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedHeaders("*");
     }
 }

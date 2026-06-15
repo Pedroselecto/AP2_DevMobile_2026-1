@@ -11,14 +11,11 @@ public class TratadorDeErros {
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<RespostaErro> tratarErroDeRegraDeNegocio(IllegalStateException excecao) {
 
-        // Monta o nosso objeto de resposta com a mensagem que veio do Service e o código 400
         RespostaErro erro = new RespostaErro(excecao.getMessage(), HttpStatus.BAD_REQUEST.value());
 
-        // Devolve o JSON formatado com o Status HTTP correto (400 - Bad Request)
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
     }
 
-    // Captura o erro de horário de início maior que o horário de fim
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<RespostaErro> tratarArgumentoInvalido(IllegalArgumentException ex) {
 

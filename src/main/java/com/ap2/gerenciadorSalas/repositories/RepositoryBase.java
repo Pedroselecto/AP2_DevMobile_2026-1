@@ -81,7 +81,6 @@ public class RepositoryBase {
         try (java.sql.Connection conexao = Conector.getInstance().criaConexao();
              java.sql.PreparedStatement preparedStatement = conexao.prepareStatement(sql)) {
 
-            // Injeta o parâmetro de filtro na interrogação do WHERE
             preparedStatement.setObject(1, parametroFiltro);
 
             try (java.sql.ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -126,7 +125,6 @@ public class RepositoryBase {
         String campos = String.join(", ", colunas);
         String sql = "SELECT " + campos + " FROM " + tabela;
 
-        // Só adiciona o WHERE se houver alguma condição
         if (clausulaWhere != null && !clausulaWhere.trim().isEmpty()) {
             sql += " WHERE " + clausulaWhere;
         }

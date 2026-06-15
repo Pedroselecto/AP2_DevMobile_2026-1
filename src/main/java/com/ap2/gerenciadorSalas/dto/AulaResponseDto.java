@@ -9,7 +9,7 @@ import java.time.LocalTime;
 public record AulaResponseDto(
 
         int id,
-        String disciplina, // Renomeamos 'nome' para ficar mais claro no front-end
+        String disciplina,
         Turno turno,
         Curso curso,
         DiaDaSemana diaDaSemana,
@@ -17,7 +17,7 @@ public record AulaResponseDto(
         LocalTime horarioFim,
         String professor,
 
-        String localizacaoDaSala // Aqui vai entrar a String bonita: "BLOCO_A - A-101"
+        String localizacaoDaSala
 ) {
 
 }
